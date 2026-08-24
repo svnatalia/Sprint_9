@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","972","Проверка входа зарегистрированным пользователем и наличия кнопки 'Выход'","tests","2026-08-24","passed","2026-08-24","TestAuth","test_auth","",""
+"","2686","Заполнение формы создания рецепта и проверка карточки","tests","2026-08-24","passed","2026-08-24","TestRecipe","test_recipe","",""
+"","1772","Проверка создания нового аккаунта и перехода на форму авторизации","tests","2026-08-24","passed","2026-08-24","TestRegistration","test_register","",""
