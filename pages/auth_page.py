@@ -11,13 +11,7 @@ class AuthPage(BasePage):
         self.click(AuthLocators.LOGIN_BUTTON)
 
     def is_logout_button_displayed(self) -> bool:
-        try:
-            WebDriverWait(self.driver, 10).until(
-                EC.visibility_of_element_located(AuthLocators.LOGOUT_BUTTON)
-            )
-            return True
-        except Exception:
-            return False
+        return self.is_element_displayed(AuthLocators.LOGOUT_BUTTON)
 
     def go_to_create_recipe(self):
         self.click(AuthLocators.HEADER_CREATE_RECIPE_TAB)

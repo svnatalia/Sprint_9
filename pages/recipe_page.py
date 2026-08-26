@@ -22,7 +22,7 @@ class RecipePage(BasePage):
 
         # 3. Добавление ингредиента
         self.type_text(RecipeLocators.INGREDIENT_INPUT, ingredient_query)
-        dropdown_option = (By.XPATH, f"//div[contains(@class, 'styles_container')]//div[text()='{ingredient_query.lower()}']")
+        dropdown_option = RecipeLocators.get_ingredient_dropdown_option(ingredient_query)
         self.click(dropdown_option)
         self.type_text(RecipeLocators.INGREDIENT_AMOUNT_INPUT, ingredient_amount)
         self.click(RecipeLocators.ADD_INGREDIENT_BUTTON)
@@ -32,8 +32,7 @@ class RecipePage(BasePage):
         self.type_text(RecipeLocators.DESCRIPTION_INPUT, description)
 
         # 6. Загрузка файла
-        file_input = self.wait.until(EC.presence_of_element_located(RecipeLocators.FILE_INPUT))
-        file_input.send_keys(image_path)
+        self.upload_file(RecipeLocators.FILE_INPUT, image_path)
 
         # 6. Отправка формы
         self.click(RecipeLocators.SUBMIT_RECIPE_BUTTON)

@@ -1,6 +1,7 @@
 import allure
 from data import TestData
 from pages.auth_page import AuthPage
+from urls import Urls
 
 
 @allure.feature("Авторизация")
@@ -12,7 +13,7 @@ class TestAuth:
         auth_page = AuthPage(driver)
 
         with allure.step("Открыть страницу авторизации"):
-            auth_page.open(TestData.LOGIN_URL)
+            auth_page.open(Urls.LOGIN_URL)
 
         with allure.step("Заполнить форму входа и нажать 'Войти'"):
             auth_page.login(registered_user["username"], registered_user["password"])

@@ -5,6 +5,7 @@ from selenium.webdriver.chrome.options import Options
 from data import TestData
 from pages.register_page import RegisterPage
 from pages.auth_page import AuthPage
+from urls import Urls
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -47,13 +48,13 @@ def driver(request):
 def registered_user(driver):
     register_page = RegisterPage(driver)
     user_data = TestData.generate_user()
-    register_page.open(TestData.REGISTER_URL)
+    register_page.open(Urls.REGISTER_URL)
     
     # Заполняем и отправляем форму
     register_page.fill_registration_form(user_data)
     
     # Дожидаемся, пока сайт завершит обработку регистрации (например, редирект на страницу входа)
-    register_page.wait_for_url_contains(TestData.LOGIN_URL) 
+    register_page.wait_for_url_contains(Urls.LOGIN_URL) 
     
     return user_data
 
@@ -62,6 +63,6 @@ def registered_user(driver):
 def authenticated_user(driver, registered_user):
     # Фикстура логинит зарегистрированного пользователя
     auth_page = AuthPage(driver)
-    auth_page.open(TestData.LOGIN_URL)
+    auth_page.open(Urls.LOGIN_URL)
     auth_page.login(registered_user["username"], registered_user["password"])
     return registered_user

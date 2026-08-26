@@ -16,3 +16,6 @@ class RecipeLocators:
     SUBMIT_RECIPE_BUTTON = (By.XPATH,"//button[contains(text(), 'Создать рецепт')]",)
     RECIPE_TITLE = (By.XPATH, "//h1[contains(@class, 'single-card__title')]")
     RECIPE_CARD = (By.XPATH, "//div[contains(@class, 'card')]")
+    @staticmethod
+    def get_ingredient_dropdown_option(ingredient_name: str) -> tuple:
+        return(By.XPATH, "//div[contains(@class, 'styles_container')]" f"//div[text()='{ingredient_name.lower()}']")

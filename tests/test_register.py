@@ -1,6 +1,7 @@
 import allure
 from data import TestData
 from pages.register_page import RegisterPage
+from urls import Urls
 
 
 @allure.feature("Регистрация")
@@ -13,7 +14,7 @@ class TestRegistration:
         user_data = TestData.generate_user()
 
         with allure.step("Открыть страницу регистрации"):
-            register_page.open(TestData.REGISTER_URL)
+            register_page.open(Urls.REGISTER_URL)
 
         with allure.step("Заполнить форму регистрации и отправить данные"):
             register_page.fill_registration_form(user_data)

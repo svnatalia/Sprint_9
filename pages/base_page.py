@@ -4,6 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 class BasePage:
     def __init__(self, driver, timeout=10):
         self.driver = driver
+        self.timeout = timeout
         self.wait = WebDriverWait(driver, timeout)
 
     def open(self, url: str):
@@ -30,9 +31,10 @@ class BasePage:
         element = self.wait.until(EC.visibility_of_element_located(locator))
         return element.text
 
-    def is_element_displayed(self, locator) -> bool:
+    def is_element_displayed(self, locator, timeout=10) -> bool:
+        wait_driver = (WebDriverWait(self.driver, timeout) if timeout else self.wait)
         try:
-            return self.wait.until(EC.visibility_of_element_located(locator)).is_displayed()
+            return wait_driver.until(EC.visibility_of_element_located(locator)).is_displayed()
         except Exception:
             return False
 
