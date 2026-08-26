@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments (Виртуальное окружение)
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files (Настройки PyCharm / VS Code)
+.idea/
+.vscode/
+
+# Pytest / Test artifacts
+.pytest_cache/
+allure-results/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+services:
+  selenoid:
+    image: aerokube/selenoid:latest
+    container_name: selenoid
+    environment:
+      - DOCKER_API_VERSION=1.40
+    ports:
+      - "4444:4444"
+    volumes:
+      - "./config:/etc/selenoid"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    command: ["-conf", "/etc/selenoid/browsers.json", "-container-network", "selenoid-net"]
+    networks:
+      - selenoid-net
+
+  autotests:
+    build: .
+    container_name: sprint9_tests
+    depends_on:
+      - selenoid
+    command: pytest --selenoid-uri=http://selenoid:4444/wd/hub --alluredir=allure-results
+    networks:
+      - selenoid-net
+
+networks:
+  selenoid-net:
+    name: selenoid-net
+    driver: bridge
